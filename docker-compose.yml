@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    container_name: covertree-api
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: file:/app/data/prod.db
+      API_TOKEN: ${API_TOKEN:?set API_TOKEN in .env}
+      WEATHERSTACK_API_KEY: ${WEATHERSTACK_API_KEY:?set WEATHERSTACK_API_KEY in .env}
+      WEATHERSTACK_BASE_URL: ${WEATHERSTACK_BASE_URL:-http://api.weatherstack.com}
+      WEATHERSTACK_TIMEOUT_MS: ${WEATHERSTACK_TIMEOUT_MS:-5000}
+    volumes:
+      - sqlite-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  sqlite-data:

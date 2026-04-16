@@ -1,0 +1,11 @@
+.idea
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+data/
+*.log
+.DS_Store
+.vitest-cache/
+schema.gql
